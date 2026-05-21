@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  pytorh:
+    build:
+      dockerfile: Dockerfile
+      context: .
+    container_name: deep_learning
+    ipc: host
+    tty: true
+    # 因为我得内存大，所以可以多分配。根据实际调整。
+    shm_size: "64gb"
+    ports:
+      - "50022:22"  # SSH端口映射
+      - "8888:8888"  # Flask应用端口映射
+    volumes:
+      - .:/workspace  # 本地目录 ↔ 容器内自动同步
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    working_dir: /workspace
+    stdin_open: true
+    restart: always

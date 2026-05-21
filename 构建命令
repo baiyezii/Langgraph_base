@@ -1,0 +1,25 @@
+docker compose build --no-cache
+docker compose up -d
+
+在windows下面使用git bash 运行
+```shell
+ssh-keygen -t rsa
+```
+按三下enter
+然后去C:\Users\Administrator\.ssh 下面找到id_rsa.pub文件，把他拖到docker里面。
+
+进入docker容器内
+docker exec -it py310_torch2.1.2_cu12.1 bash
+
+```shell
+# 创建 .ssh 目录
+mkdir -p ~/.ssh
+
+# 把公钥写入授权列表
+cat /d/id_rsa.pub >> ~/.ssh/authorized_keys
+
+# 设置权限（必须！否则SSH不认）
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+```
+把宿主机的密钥内容复制进去

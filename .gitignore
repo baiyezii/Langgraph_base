@@ -1,0 +1,36 @@
+# 1. 敏感信息文件
+.env
+env.sh
+id_rsa.pub
+docker_config.json
+
+# 2. 模型缓存/大型数据文件（避免仓库过大）
+HF_HOME/
+modelscope/
+
+# 3. 日志、临时文件
+*.log
+logging.txt
+*.txt
+*.tmp
+
+# 4. Docker 无关的本地文件
+.docker/
+docker-compose.override.yml
+
+# 5. Python 环境/缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# 6. Jupyter 缓存
+.ipynb_checkpoints/
+
+# 7. 其他编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo

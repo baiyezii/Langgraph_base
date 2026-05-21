@@ -1,0 +1,9 @@
+if [ $# -eq 0 ]; then
+  echo "Use method: format [files]"
+  exit 1
+else
+  echo "Format you code $@"
+fi
+isort -rc -q $@
+ruff check --fix --no-cache $@
+black $@
